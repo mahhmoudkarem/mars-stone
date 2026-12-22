@@ -2,8 +2,13 @@
   display: block;
 }
 
-/* slanted photo edge from design 4, mirrored for RTL/LTR */
-@media (min-width: 1024px) {
-  .hero-cut { clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%); }
-  :host-context([dir='ltr']) .hero-cut { clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); }
-}
+.hero-photo { animation: zoom-out 2.4s cubic-bezier(.2, .7, .2, 1) both; }
+
+/* navy shade on the text side */
+.hero-shade { background: linear-gradient(to left, rgb(21 24 43 / .94) 25%, rgb(35 47 99 / .65) 60%, rgb(35 47 99 / .15)); }
+:host-context([dir='ltr']) .hero-shade { background: linear-gradient(to right, rgb(21 24 43 / .94) 25%, rgb(35 47 99 / .65) 60%, rgb(35 47 99 / .15)); }
+
+.marquee { animation: marquee 40s linear infinite; }
+
+.band { background: linear-gradient(rgb(21 24 43 / .75), rgb(21 24 43 / .75)), url('/images/band.jpg') center / cover; }
+@media (min-width: 1024px) { .band { background-attachment: fixed; } }

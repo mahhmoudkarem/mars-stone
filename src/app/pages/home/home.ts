@@ -1,4 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { Reveal } from '../../shared/reveal';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ProductCard } from '../../shared/product-card/product-card';
 import { ProjectCard } from '../../shared/project-card/project-card';
@@ -8,12 +9,15 @@ import { PROJECTS } from '../../core/data';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, ProductCard, ProjectCard],
+  imports: [Reveal, RouterLink, ProductCard, ProjectCard],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
 export class Home {
   protected i18n = inject(I18n);
+  // free photo (Unsplash License, by Puscas Adryan); falls back to the local image
+  protected heroPhoto = signal('https://images.unsplash.com/photo-1769326541248-5e09a8ace25b?fm=jpg&q=75&w=2000&auto=format&fit=crop');
+  protected materials = PRODUCTS;
   protected products = PRODUCTS.filter((p) => ['carrara', 'galala', 'black-aswan', 'onyx'].includes(p.slug));
   protected projects = PROJECTS.slice(0, 3);
   protected features = [

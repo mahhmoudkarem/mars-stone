@@ -1,7 +1,7 @@
 <app-page-header [heading]="i18n.t('مصنعنا', 'Our Factory')" [text]="i18n.t('من البلوك الخام إلى القطعة النهائية.', 'From raw block to finished piece.')" />
 <section class="container-x space-y-8 py-14">
   @for (step of steps; track step.image; let i = $index) {
-    <article class="grid items-center gap-6 md:grid-cols-2">
+    <article appReveal class="grid items-center gap-6 md:grid-cols-2">
       <img [src]="step.image" [alt]="i18n.pick(step.title)" loading="lazy" class="aspect-[16/9] w-full rounded-lg bg-sand object-cover" [class.md:order-2]="i % 2">
       <div>
         <span class="text-4xl font-extrabold text-gold">0{{ i + 1 }}</span>

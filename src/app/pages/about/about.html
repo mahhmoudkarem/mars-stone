@@ -1,14 +1,14 @@
 <app-page-header [heading]="i18n.t('من نحن', 'About Us')" [text]="i18n.t('مارس ستون للرخام والجرانيت، المعادي.', 'Mars Stone Marble & Granite, Maadi.')" />
 <section class="container-x grid items-center gap-10 py-14 lg:grid-cols-2">
-  <div>
+  <div appReveal>
     <h2 class="title">{{ i18n.t('حجر يدوم', 'Stone that stays') }}</h2>
     <p class="mt-4 leading-8">{{ i18n.t('مارس ستون متخصصة في تصنيع وتوريد وتركيب الرخام والجرانيت للمنازل والمشروعات التجارية والمقاولين، من خلال مصنعنا الخاص.', 'Mars Stone manufactures, supplies and installs marble and granite for homes, commercial buildings and contractors, from our own factory.') }}</p>
   </div>
-  <img src="images/about.jpg" [alt]="i18n.t('مارس ستون', 'Mars Stone')" class="rounded-lg">
+  <img appReveal="150" src="images/about.jpg" [alt]="i18n.t('مارس ستون', 'Mars Stone')" class="rounded-lg">
 </section>
 <section class="container-x grid gap-4 md:grid-cols-3">
   @for (item of items; track item.title.en) {
-    <article class="rounded-lg border border-navy/10 bg-white p-6">
+    <article [appReveal]="$index * 120" class="rounded-lg border border-navy/10 bg-white p-6">
       <h3 class="font-bold text-navy">{{ i18n.pick(item.title) }}</h3>
       <p class="mt-2 text-sm leading-7">{{ i18n.pick(item.body) }}</p>
     </article>

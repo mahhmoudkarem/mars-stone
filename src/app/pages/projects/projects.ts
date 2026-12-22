@@ -1,3 +1,4 @@
+import { Reveal } from '../../shared/reveal';
 import { Component, computed, inject, signal } from '@angular/core';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { ProjectCard } from '../../shared/project-card/project-card';
@@ -6,7 +7,7 @@ import { PROJECTS } from '../../core/data';
 
 @Component({
   selector: 'app-projects',
-  imports: [PageHeader, ProjectCard],
+  imports: [Reveal, PageHeader, ProjectCard],
   templateUrl: './projects.html',
   styleUrl: './projects.css',
 })

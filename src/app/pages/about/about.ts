@@ -1,10 +1,11 @@
+import { Reveal } from '../../shared/reveal';
 import { Component, inject } from '@angular/core';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { I18n } from '../../core/i18n';
 
 @Component({
   selector: 'app-about',
-  imports: [PageHeader],
+  imports: [Reveal, PageHeader],
   templateUrl: './about.html',
   styleUrl: './about.css',
 })

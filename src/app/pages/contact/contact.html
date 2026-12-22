@@ -1,7 +1,7 @@
 <app-page-header [heading]="i18n.t('تواصل معنا', 'Contact Us')" [text]="i18n.t('كلمنا أو زورنا.', 'Call us or visit.')" />
 <section class="container-x grid gap-4 py-12 md:grid-cols-3">
   @for (phone of company.phones; track phone) {
-    <a [href]="'tel:+2' + phone" class="rounded-lg border border-navy/10 bg-white p-6 text-center hover:shadow-lg">
+    <a [appReveal]="$index * 120" [href]="'tel:+2' + phone" class="rounded-lg border border-navy/10 bg-white p-6 text-center hover:shadow-lg">
       <h2 class="font-bold text-navy">{{ i18n.t('اتصل بنا', 'Call us') }}</h2>
       <p class="mt-2 text-xl" dir="ltr">{{ phone }}</p>
     </a>

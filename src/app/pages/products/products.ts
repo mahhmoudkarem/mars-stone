@@ -1,3 +1,4 @@
+import { Reveal } from '../../shared/reveal';
 import { Component, computed, inject, signal } from '@angular/core';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { ProductCard } from '../../shared/product-card/product-card';
@@ -7,7 +8,7 @@ import { CATEGORIES } from '../../core/data';
 
 @Component({
   selector: 'app-products',
-  imports: [PageHeader, ProductCard],
+  imports: [Reveal, PageHeader, ProductCard],
   templateUrl: './products.html',
   styleUrl: './products.css',
 })

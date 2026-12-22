@@ -7,6 +7,6 @@
     }
   </div>
   <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-    @for (product of visible(); track product.slug) { <app-product-card [product]="product" /> }
+    @for (product of visible(); track product.slug; let i = $index) { <app-product-card [product]="product" [appReveal]="(i % 4) * 90" /> }
   </div>
 </section>

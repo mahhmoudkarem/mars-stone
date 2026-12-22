@@ -7,6 +7,6 @@
     }
   </div>
   <div class="grid grid-cols-2 gap-4 lg:grid-cols-3">
-    @for (project of visible(); track project.slug) { <app-project-card [project]="project" /> }
+    @for (project of visible(); track project.slug; let i = $index) { <app-project-card [project]="project" [appReveal]="(i % 4) * 90" /> }
   </div>
 </section>

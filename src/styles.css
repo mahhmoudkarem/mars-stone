@@ -17,7 +17,7 @@ body { @apply bg-off text-ink antialiased; }
   @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
 }
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded px-6 py-3 text-sm font-bold transition;
+  @apply inline-flex items-center justify-center gap-2 rounded px-6 py-3 text-sm font-bold transition duration-300 hover:-translate-y-0.5 hover:shadow-lg;
 }
 @utility btn-navy {
   @apply btn bg-navy text-white hover:bg-ink;
@@ -33,4 +33,19 @@ body { @apply bg-off text-ink antialiased; }
 }
 @utility field {
   @apply w-full rounded border border-navy/20 bg-white px-4 py-3 outline-none focus:border-navy focus:ring-2 focus:ring-navy/20;
+}
+
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.reveal.reveal-in { opacity: 1; transform: none; }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(28px); } }
+@keyframes zoom-out { from { transform: scale(1.12); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.fade-up { animation: fade-up .8s cubic-bezier(.2, .7, .2, 1) both; }
+.title::after { content: ''; display: block; width: 3rem; height: 3px; margin-top: .5rem; background: var(--color-gold); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
 }
