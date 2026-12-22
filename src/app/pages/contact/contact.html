@@ -1,0 +1,17 @@
+<app-page-header [heading]="i18n.t('تواصل معنا', 'Contact Us')" [text]="i18n.t('كلمنا أو زورنا.', 'Call us or visit.')" />
+<section class="container-x grid gap-4 py-12 md:grid-cols-3">
+  @for (phone of company.phones; track phone) {
+    <a [href]="'tel:+2' + phone" class="rounded-lg border border-navy/10 bg-white p-6 text-center hover:shadow-lg">
+      <h2 class="font-bold text-navy">{{ i18n.t('اتصل بنا', 'Call us') }}</h2>
+      <p class="mt-2 text-xl" dir="ltr">{{ phone }}</p>
+    </a>
+  }
+  <a [href]="company.map" target="_blank" rel="noopener" class="rounded-lg border border-navy/10 bg-white p-6 text-center hover:shadow-lg">
+    <h2 class="font-bold text-navy">{{ i18n.t('العنوان', 'Address') }}</h2>
+    <p class="mt-2">{{ i18n.pick(company.address) }}</p>
+  </a>
+</section>
+<div class="container-x">
+  <iframe class="h-96 w-full rounded-lg border-0" loading="lazy" [title]="i18n.t('الخريطة', 'Map')"
+          src="https://maps.google.com/maps?q=%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF%D9%8A&output=embed"></iframe>
+</div>

@@ -1,0 +1,12 @@
+<app-page-header [heading]="i18n.t('سابقة الأعمال', 'Projects')" [text]="i18n.t('نماذج من الأعمال.', 'A selection of our work.')" />
+<section class="container-x py-12">
+  <div class="mb-8 flex flex-wrap gap-2">
+    @for (c of filters; track c.id) {
+      <button type="button" (click)="active.set(c.id)" [attr.aria-pressed]="active() === c.id"
+              [class]="active() === c.id ? 'btn-navy' : 'btn-line'">{{ i18n.pick(c.name) }}</button>
+    }
+  </div>
+  <div class="grid grid-cols-2 gap-4 lg:grid-cols-3">
+    @for (project of visible(); track project.slug) { <app-project-card [project]="project" /> }
+  </div>
+</section>

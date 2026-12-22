@@ -1,0 +1,62 @@
+<section class="relative overflow-hidden bg-navy text-white">
+  <div class="grid lg:grid-cols-2">
+    <div class="flex items-center px-6 py-16 lg:py-28 lg:ps-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]">
+      <div>
+        <p class="text-xs font-bold tracking-[0.35em] text-sand" dir="ltr">MARS STONE</p>
+        <h1 class="mt-4 text-4xl font-extrabold leading-tight sm:text-5xl">{{ i18n.t('تصنيع الرخام والجرانيت', 'Marble & Granite Manufacturing') }}</h1>
+        <p class="mt-5 max-w-md text-white/80">{{ i18n.t('من البلوك الخام إلى ألواح فاخرة، بدقة وجودة.', 'From raw blocks to premium slabs, with precision and quality.') }}</p>
+        <a routerLink="/factory" class="btn-sand mt-8">{{ i18n.t('مصنعنا', 'Our Factory') }} <span class="rtl:rotate-180">→</span></a>
+      </div>
+    </div>
+    <img src="images/hero.jpg" [alt]="i18n.t('مصنع مارس ستون', 'Mars Stone factory')"
+         class="hero-cut h-72 w-full object-cover lg:h-full">
+  </div>
+</section>
+
+<section class="border-b border-navy/10 bg-white">
+  <ul class="container-x grid grid-cols-2 gap-4 py-6 text-sm font-bold text-navy md:grid-cols-4">
+    @for (f of features; track f.en) {
+      <li class="flex items-center justify-center gap-3">
+        <svg viewBox="0 0 24 24" class="size-7 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path [attr.d]="f.icon" /></svg>
+        {{ i18n.pick(f) }}
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="container-x pt-14">
+  <div class="mb-6 flex items-end justify-between">
+    <h2 class="title">{{ i18n.t('منتجاتنا', 'Our Products') }}</h2>
+    <a routerLink="/products" class="text-sm font-bold text-navy">{{ i18n.t('عرض الكل', 'View All') }}</a>
+  </div>
+  <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    @for (tile of tiles; track tile.image) {
+      <a [routerLink]="tile.path" class="relative block overflow-hidden rounded-lg bg-sand">
+        <img [src]="tile.image" [alt]="i18n.pick(tile)" loading="lazy" class="aspect-[3/2] w-full object-cover">
+        <span class="absolute bottom-2 start-2 rounded bg-white px-3 py-1 text-sm font-bold text-navy">{{ i18n.pick(tile) }}</span>
+      </a>
+    }
+  </div>
+</section>
+
+<section class="container-x pt-16">
+  <h2 class="title mb-6">{{ i18n.t('خامات مختارة', 'Featured Materials') }}</h2>
+  <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    @for (p of products; track p.slug) { <app-product-card [product]="p" /> }
+  </div>
+</section>
+
+<section class="container-x pt-16">
+  <h2 class="title mb-6">{{ i18n.t('من سابقة أعمالنا', 'Recent Projects') }}</h2>
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    @for (p of projects; track p.slug) { <app-project-card [project]="p" /> }
+  </div>
+</section>
+
+<section class="container-x pt-16">
+  <div class="rounded-xl bg-sand p-10 text-center">
+    <h2 class="title">{{ i18n.t('عندك مشروع؟', 'Have a project?') }}</h2>
+    <p class="mt-2">{{ i18n.t('ابعت المقاسات والخامة ونرد عليك بعرض سعر.', 'Send your sizes and material and we will reply with a quote.') }}</p>
+    <a routerLink="/quote" class="btn-navy mt-5">{{ i18n.t('اطلب عرض سعر', 'Request a Quote') }}</a>
+  </div>
+</section>

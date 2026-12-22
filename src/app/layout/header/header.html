@@ -1,0 +1,32 @@
+<header class="sticky top-0 z-40 border-b border-navy/10 bg-white/95 backdrop-blur">
+  <div class="container-x flex h-20 items-center justify-between gap-4">
+    <a routerLink="/" (click)="open.set(false)">
+      <img src="logo.svg" [alt]="i18n.t('مارس ستون', 'Mars Stone')" class="h-10 w-auto sm:h-12">
+    </a>
+
+    <nav class="hidden items-center gap-6 text-sm font-semibold lg:flex">
+      @for (link of links; track link.path) {
+        <a [routerLink]="link.path" routerLinkActive="border-navy text-navy" [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+           class="border-b-2 border-transparent py-1 hover:text-navy">{{ i18n.pick(link) }}</a>
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button type="button" class="rounded border border-navy/20 px-3 py-2 text-xs font-bold text-navy" (click)="i18n.toggle()">
+        {{ i18n.t('English', 'عربي') }}
+      </button>
+      <a routerLink="/quote" class="btn-navy hidden sm:inline-flex">{{ i18n.t('اطلب عرض سعر', 'Request a Quote') }}</a>
+      <button type="button" class="p-2 text-2xl text-navy lg:hidden" (click)="open.set(!open())"
+              [attr.aria-expanded]="open()" [attr.aria-label]="i18n.t('القائمة', 'Menu')">☰</button>
+    </div>
+  </div>
+
+  @if (open()) {
+    <nav class="container-x flex flex-col gap-1 pb-4 font-semibold lg:hidden">
+      @for (link of links; track link.path) {
+        <a [routerLink]="link.path" (click)="open.set(false)" class="rounded px-2 py-3 hover:bg-sand">{{ i18n.pick(link) }}</a>
+      }
+      <a routerLink="/quote" (click)="open.set(false)" class="btn-navy">{{ i18n.t('اطلب عرض سعر', 'Request a Quote') }}</a>
+    </nav>
+  }
+</header>

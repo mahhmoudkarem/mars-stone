@@ -1,0 +1,19 @@
+@if (product(); as p) {
+  <section class="container-x grid gap-10 py-12 lg:grid-cols-2">
+    <img [src]="p.image" [alt]="i18n.pick(p.name)" class="aspect-[4/3] w-full rounded-lg bg-sand object-cover">
+    <div>
+      <a routerLink="/products" class="text-sm font-bold text-gold">{{ i18n.t('المنتجات', 'Materials') }}</a>
+      <h1 class="title mt-2">{{ i18n.pick(p.name) }}</h1>
+      <p class="mt-4 leading-8">{{ i18n.pick(p.description) }}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a routerLink="/quote" [queryParams]="{ material: p.slug }" class="btn-navy">{{ i18n.t('اطلب عرض سعر', 'Request a Quote') }}</a>
+        <a [href]="chat()" target="_blank" rel="noopener" class="btn-line">{{ i18n.t('استفسر على واتساب', 'Ask on WhatsApp') }}</a>
+      </div>
+    </div>
+  </section>
+} @else {
+  <div class="container-x py-24 text-center">
+    <h1 class="title">{{ i18n.t('الصفحة غير موجودة', 'Page not found') }}</h1>
+    <a routerLink="/" class="btn-navy mt-6">{{ i18n.t('الرئيسية', 'Home') }}</a>
+  </div>
+}

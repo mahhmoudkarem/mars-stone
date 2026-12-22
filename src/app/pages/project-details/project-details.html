@@ -1,0 +1,16 @@
+@if (project(); as p) {
+  <app-page-header [heading]="i18n.pick(p.title)" [text]="i18n.pick(p.description)" />
+  <section class="container-x grid gap-4 py-12 sm:grid-cols-2">
+    @for (image of p.images; track image; let first = $first) {
+      <img [src]="image" [alt]="i18n.pick(p.title)" class="w-full rounded-lg bg-sand object-cover" [class]="first ? 'aspect-[21/9] sm:col-span-2' : 'aspect-[4/3]'">
+    }
+  </section>
+  <div class="container-x text-center">
+    <a routerLink="/quote" class="btn-navy">{{ i18n.t('اطلب تنفيذ مشابه', 'Request similar work') }}</a>
+  </div>
+} @else {
+  <div class="container-x py-24 text-center">
+    <h1 class="title">{{ i18n.t('الصفحة غير موجودة', 'Page not found') }}</h1>
+    <a routerLink="/" class="btn-navy mt-6">{{ i18n.t('الرئيسية', 'Home') }}</a>
+  </div>
+}

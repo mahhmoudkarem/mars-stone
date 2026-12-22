@@ -1,0 +1,12 @@
+<app-page-header [heading]="i18n.t('المنتجات', 'Materials')" [text]="i18n.t('رخام وجرانيت وأونيكس وترافرتين.', 'Marble, granite, onyx and travertine.')" />
+<section class="container-x py-12">
+  <div class="mb-8 flex flex-wrap gap-2">
+    @for (c of filters; track c.id) {
+      <button type="button" (click)="active.set(c.id)" [attr.aria-pressed]="active() === c.id"
+              [class]="active() === c.id ? 'btn-navy' : 'btn-line'">{{ i18n.pick(c.name) }}</button>
+    }
+  </div>
+  <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    @for (product of visible(); track product.slug) { <app-product-card [product]="product" /> }
+  </div>
+</section>

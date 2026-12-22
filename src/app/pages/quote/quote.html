@@ -1,0 +1,24 @@
+<app-page-header [heading]="i18n.t('اطلب عرض سعر', 'Request a Quote')" [text]="i18n.t('املأ البيانات وهتتفتح رسالة واتساب جاهزة.', 'Fill in the form and a ready WhatsApp message will open.')" />
+<form [formGroup]="form" (ngSubmit)="send()" class="container-x grid max-w-3xl gap-5 py-12 sm:grid-cols-2" novalidate>
+  <label class="font-semibold">{{ i18n.t('الاسم *', 'Name *') }}
+    <input class="field mt-1" formControlName="name" autocomplete="name">
+    @if (invalid('name')) { <span class="text-sm text-red-700">{{ i18n.t('اكتب اسمك', 'Enter your name') }}</span> }
+  </label>
+  <label class="font-semibold">{{ i18n.t('رقم الموبايل *', 'Mobile number *') }}
+    <input class="field mt-1" formControlName="phone" type="tel" dir="ltr" autocomplete="tel">
+    @if (invalid('phone')) { <span class="text-sm text-red-700">{{ i18n.t('اكتب رقم صحيح', 'Enter a valid number') }}</span> }
+  </label>
+  <label class="font-semibold">{{ i18n.t('الخامة', 'Material') }}
+    <select class="field mt-1" formControlName="material">
+      <option value="">{{ i18n.t('مش محدد', 'Not sure') }}</option>
+      @for (p of products; track p.slug) { <option [value]="p.slug">{{ i18n.pick(p.name) }}</option> }
+    </select>
+  </label>
+  <label class="font-semibold">{{ i18n.t('المساحة أو المقاسات', 'Area or sizes') }}
+    <input class="field mt-1" formControlName="area">
+  </label>
+  <label class="font-semibold sm:col-span-2">{{ i18n.t('تفاصيل إضافية', 'More details') }}
+    <textarea class="field mt-1" rows="4" formControlName="notes"></textarea>
+  </label>
+  <button type="submit" class="btn-navy sm:col-span-2">{{ i18n.t('إرسال على واتساب', 'Send via WhatsApp') }}</button>
+</form>

@@ -1,0 +1,9 @@
+:host {
+  display: block;
+}
+
+/* slanted photo edge from design 4, mirrored for RTL/LTR */
+@media (min-width: 1024px) {
+  .hero-cut { clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%); }
+  :host-context([dir='ltr']) .hero-cut { clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); }
+}

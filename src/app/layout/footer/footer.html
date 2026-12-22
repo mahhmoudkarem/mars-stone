@@ -1,0 +1,25 @@
+<footer class="mt-20 bg-navy text-white">
+  <div class="container-x grid gap-10 py-12 md:grid-cols-3">
+    <div>
+      <img src="logo-white.svg" alt="Mars Stone" class="h-14">
+      <p class="mt-4 text-sm text-white/70">{{ i18n.t('مصنع وتوريد وتركيب الرخام والجرانيت.', 'Marble and granite manufacturing, supply and installation.') }}</p>
+    </div>
+    <div class="text-sm">
+      <h3 class="mb-3 font-bold text-sand">{{ i18n.t('تواصل معنا', 'Contact') }}</h3>
+      @for (phone of company.phones; track phone) {
+        <a [href]="'tel:+2' + phone" class="block py-1" dir="ltr">{{ phone }}</a>
+      }
+      <a [href]="company.map" target="_blank" rel="noopener" class="block py-1">{{ i18n.pick(company.address) }}</a>
+    </div>
+    <div class="text-sm">
+      <h3 class="mb-3 font-bold text-sand">{{ i18n.t('تابعنا', 'Follow us') }}</h3>
+      <a [href]="company.facebook" target="_blank" rel="noopener" class="block py-1">Facebook</a>
+      <a [href]="company.instagram" target="_blank" rel="noopener" class="block py-1">Instagram</a>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-4 text-center text-xs text-white/60">
+    © {{ year }} Mars Stone · Developed by Mahmoud Karem (<a href="https://fekradigitalagency.vercel.app" target="_blank" rel="noopener" class="underline">Fekra Digital Agency</a>)
+  </div>
+</footer>
+<a [href]="chat()" target="_blank" rel="noopener" [attr.aria-label]="i18n.t('واتساب', 'WhatsApp')"
+   class="fixed bottom-5 end-5 z-50 rounded-full bg-[#25d366] px-5 py-3 font-bold text-ink shadow-lg">WhatsApp</a>
