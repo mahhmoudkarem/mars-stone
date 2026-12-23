@@ -1,3 +1,9 @@
+@reference '../../../styles.css';
+
 :host {
   display: block;
 }
+
+.heading { @apply mb-5 font-display text-lg font-bold text-sand; }
+.icon { @apply size-5 shrink-0 fill-none stroke-gold; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.social { @apply flex size-11 items-center justify-center rounded-full border border-white/25 transition hover:border-gold hover:bg-gold hover:text-navy; }

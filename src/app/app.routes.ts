@@ -10,5 +10,7 @@ export const routes: Routes = [
   { path: 'factory', loadComponent: () => import('./pages/factory/factory').then((m) => m.Factory) },
   { path: 'quote', loadComponent: () => import('./pages/quote/quote').then((m) => m.Quote) },
   { path: 'contact', loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact) },
+  { path: 'visualizer', loadComponent: () => import('./pages/visualizer/visualizer').then((m) => m.Visualizer) },
+  { path: 'catalog', loadComponent: () => import('./pages/catalog/catalog').then((m) => m.Catalog) },
   { path: '**', loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound) },
 ];

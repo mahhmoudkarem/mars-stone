@@ -1,0 +1,12 @@
+:host {
+  display: block;
+}
+
+@page { size: A4; margin: 12mm; }
+
+@media print {
+  .item { break-inside: avoid; }
+  .group-block + .group-block { break-before: page; }
+  h2 { break-after: avoid; }
+  :host { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

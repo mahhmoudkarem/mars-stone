@@ -1,24 +1,58 @@
-<footer class="mt-20 bg-navy text-white">
-  <div class="container-x grid gap-10 py-12 md:grid-cols-3">
+<div class="frieze mt-20"></div>
+<footer class="bg-navy text-white">
+  <div class="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.4fr_1fr]">
     <div>
       <img src="logo-white.svg" alt="Mars Stone" class="h-14">
-      <p class="mt-4 text-sm text-white/70">{{ i18n.t('مصنع وتوريد وتركيب الرخام والجرانيت.', 'Marble and granite manufacturing, supply and installation.') }}</p>
+      <p class="mt-4 max-w-xs text-sm leading-7 text-white/70">{{ i18n.t('مصنع وتوريد وتركيب الرخام والجرانيت المصري والمستورد.', 'Manufacturing, supply and installation of Egyptian and imported marble and granite.') }}</p>
     </div>
-    <div class="text-sm">
-      <h3 class="mb-3 font-bold text-sand">{{ i18n.t('تواصل معنا', 'Contact') }}</h3>
-      @for (phone of company.phones; track phone) {
-        <a [href]="'tel:+2' + phone" class="block py-1" dir="ltr">{{ phone }}</a>
-      }
-      <a [href]="company.map" target="_blank" rel="noopener" class="block py-1">{{ i18n.pick(company.address) }}</a>
+
+    <nav>
+      <h3 class="heading">{{ i18n.t('روابط سريعة', 'Quick links') }}</h3>
+      <ul class="space-y-3 text-sm text-white/80">
+        @for (link of links; track link.path) {
+          <li><a [routerLink]="link.path" class="hover:text-gold">{{ i18n.pick(link) }}</a></li>
+        }
+      </ul>
+    </nav>
+
+    <div>
+      <h3 class="heading">{{ i18n.t('تواصل معنا', 'Contact') }}</h3>
+      <ul class="space-y-3 text-sm text-white/80">
+        @for (phone of company.phones; track phone) {
+          <li>
+            <a [href]="'tel:+2' + phone" class="flex items-center gap-3 hover:text-gold">
+              <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z" /></svg>
+              <bdi dir="ltr" class="text-base font-semibold tabular-nums tracking-wide">{{ format(phone) }}</bdi>
+            </a>
+          </li>
+        }
+        <li>
+          <a [href]="company.map" target="_blank" rel="noopener" class="flex items-center gap-3 hover:text-gold">
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>
+            {{ i18n.pick(company.address) }}
+          </a>
+        </li>
+      </ul>
     </div>
-    <div class="text-sm">
-      <h3 class="mb-3 font-bold text-sand">{{ i18n.t('تابعنا', 'Follow us') }}</h3>
-      <a [href]="company.facebook" target="_blank" rel="noopener" class="block py-1">Facebook</a>
-      <a [href]="company.instagram" target="_blank" rel="noopener" class="block py-1">Instagram</a>
+
+    <div>
+      <h3 class="heading">{{ i18n.t('تابعنا', 'Follow us') }}</h3>
+      <div class="flex gap-3">
+        <a [href]="company.facebook" target="_blank" rel="noopener" aria-label="Facebook" class="social">
+          <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-3 0-4 2-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z" /></svg>
+        </a>
+        <a [href]="company.instagram" target="_blank" rel="noopener" aria-label="Instagram" class="social">
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></svg>
+        </a>
+      </div>
     </div>
   </div>
-  <div class="border-t border-white/10 py-4 text-center text-xs text-white/60">
-    © {{ year }} Mars Stone · Developed by Mahmoud Karem (<a href="https://fekradigitalagency.vercel.app" target="_blank" rel="noopener" class="underline">Fekra Digital Agency</a>)
+
+  <div class="border-t border-white/10">
+    <div class="container-x flex flex-col items-center gap-2 py-5 text-xs text-white/60 sm:flex-row sm:justify-between">
+      <p><bdi>© {{ year }} Mars Stone</bdi></p>
+      <p dir="ltr">Developed by Mahmoud Karem (<a href="https://fekradigitalagency.vercel.app" target="_blank" rel="noopener" class="underline">Fekra Digital Agency</a>)</p>
+    </div>
   </div>
 </footer>
 <a [href]="chat()" target="_blank" rel="noopener" [attr.aria-label]="i18n.t('واتساب', 'WhatsApp')"

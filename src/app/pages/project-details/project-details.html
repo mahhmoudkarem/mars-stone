@@ -2,7 +2,9 @@
   <app-page-header [heading]="i18n.pick(p.title)" [text]="i18n.pick(p.description)" />
   <section class="container-x grid gap-4 py-12 sm:grid-cols-2">
     @for (image of p.images; track image; let first = $first) {
-      <img [src]="image" [alt]="i18n.pick(p.title)" class="w-full rounded-lg bg-sand object-cover" [class]="first ? 'aspect-[21/9] sm:col-span-2' : 'aspect-[4/3]'">
+      <div class="wm relative" [class.sm:col-span-2]="first">
+        <img [src]="image" [alt]="i18n.pick(p.title)" class="w-full rounded-lg bg-sand object-cover" [class]="first ? 'aspect-[21/9]' : 'aspect-[4/3]'">
+      </div>
     }
   </section>
   <div class="container-x text-center">

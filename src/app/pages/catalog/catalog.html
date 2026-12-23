@@ -1,0 +1,26 @@
+<div class="container-x py-10">
+  <div class="mb-8 text-center print:hidden">
+    <button type="button" class="btn-navy" (click)="print()">{{ i18n.t('حفظ الكتالوج PDF', 'Save catalogue as PDF') }}</button>
+    <p class="mt-2 text-sm">{{ i18n.t('من نافذة الطباعة اختار «حفظ بتنسيق PDF».', 'In the print window choose "Save as PDF".') }}</p>
+  </div>
+  <header class="flex items-center justify-between border-b-4 border-gold pb-4">
+    <img src="logo.svg" alt="Mars Stone" class="h-16">
+    <h1 class="font-display text-2xl font-bold text-navy">{{ i18n.t('كتالوج الخامات', 'Materials Catalogue') }}</h1>
+  </header>
+  @for (g of groups; track g.id) {
+    <section class="group-block pt-8">
+      <h2 class="mb-4 font-display text-xl font-bold text-navy">{{ i18n.pick(g.name) }}</h2>
+      <div class="grid grid-cols-3 gap-4 md:grid-cols-4">
+        @for (p of g.items; track p.slug) {
+          <figure class="item">
+            <div class="wm relative"><img [src]="p.image" alt="" class="aspect-[4/3] w-full rounded object-cover"></div>
+            <figcaption class="pt-1 text-sm font-bold">{{ i18n.pick(p.name) }}</figcaption>
+          </figure>
+        }
+      </div>
+    </section>
+  }
+  <footer class="mt-10 border-t border-navy/20 pt-4 text-center text-sm">
+    <bdi dir="ltr">{{ company.phones.join('  -  ') }}</bdi> · {{ i18n.pick(company.address) }}
+  </footer>
+</div>

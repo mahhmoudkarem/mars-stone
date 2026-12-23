@@ -4,7 +4,7 @@
     <h2 class="title">{{ i18n.t('حجر يدوم', 'Stone that stays') }}</h2>
     <p class="mt-4 leading-8">{{ i18n.t('مارس ستون متخصصة في تصنيع وتوريد وتركيب الرخام والجرانيت للمنازل والمشروعات التجارية والمقاولين، من خلال مصنعنا الخاص.', 'Mars Stone manufactures, supplies and installs marble and granite for homes, commercial buildings and contractors, from our own factory.') }}</p>
   </div>
-  <img appReveal="150" src="images/about.jpg" [alt]="i18n.t('مارس ستون', 'Mars Stone')" class="rounded-lg">
+  <div appReveal="150" class="wm relative"><img src="images/about.jpg" [alt]="i18n.t('مارس ستون', 'Mars Stone')" class="w-full rounded-lg"></div>
 </section>
 <section class="container-x grid gap-4 md:grid-cols-3">
   @for (item of items; track item.title.en) {

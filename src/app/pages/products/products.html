@@ -1,12 +1,28 @@
-<app-page-header [heading]="i18n.t('المنتجات', 'Materials')" [text]="i18n.t('رخام وجرانيت وأونيكس وترافرتين.', 'Marble, granite, onyx and travertine.')" />
+<app-page-header [heading]="i18n.t('المنتجات', 'Materials')" [text]="i18n.t('رخام مصري، جرانيت مصري، ومستوردات.', 'Egyptian marble, Egyptian granite and imported materials.')" />
 <section class="container-x py-12">
-  <div class="mb-8 flex flex-wrap gap-2">
+  <div class="mb-4 flex flex-wrap gap-2">
     @for (c of filters; track c.id) {
       <button type="button" (click)="active.set(c.id)" [attr.aria-pressed]="active() === c.id"
               [class]="active() === c.id ? 'btn-navy' : 'btn-line'">{{ i18n.pick(c.name) }}</button>
     }
   </div>
+  <div class="mb-6 flex flex-wrap items-center gap-2" role="group" [attr.aria-label]="i18n.t('اللون', 'Colour')">
+    <span class="me-2 text-sm font-bold text-navy">{{ i18n.t('اللون', 'Colour') }}</span>
+    <button type="button" (click)="color.set('all')" [attr.aria-pressed]="color() === 'all'" class="chip">{{ i18n.t('الكل', 'All') }}</button>
+    @for (c of colors; track c.id) {
+      <button type="button" (click)="color.set(c.id)" [attr.aria-pressed]="color() === c.id" class="chip">
+        <span class="size-4 rounded-full border border-black/15" [style.background]="c.hex"></span>{{ i18n.pick(c.name) }}
+      </button>
+    }
+  </div>
+  <div class="mb-8 flex flex-wrap items-center justify-between gap-3">
+    <p class="text-sm" aria-live="polite">{{ visible().length }} {{ i18n.t('خامة', 'materials') }}</p>
+    <a routerLink="/catalog" class="btn-line">{{ i18n.t('تحميل الكتالوج PDF', 'Download PDF Catalogue') }}</a>
+  </div>
   <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
     @for (product of visible(); track product.slug; let i = $index) { <app-product-card [product]="product" [appReveal]="(i % 4) * 90" /> }
   </div>
+  @if (!visible().length) {
+    <p class="py-16 text-center">{{ i18n.t('مفيش خامة بالاختيار ده، جرّب لون تاني.', 'No material matches, try another colour.') }}</p>
+  }
 </section>

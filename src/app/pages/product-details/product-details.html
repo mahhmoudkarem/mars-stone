@@ -1,11 +1,12 @@
 @if (product(); as p) {
   <section class="container-x grid gap-10 py-12 lg:grid-cols-2">
-    <img [src]="p.image" [alt]="i18n.pick(p.name)" class="aspect-[4/3] w-full rounded-lg bg-sand object-cover">
+    <app-stone-zoom [src]="p.image" [alt]="i18n.pick(p.name)" />
     <div>
       <a routerLink="/products" class="text-sm font-bold text-gold">{{ i18n.t('المنتجات', 'Materials') }}</a>
       <h1 class="title mt-2">{{ i18n.pick(p.name) }}</h1>
       <p class="mt-4 leading-8">{{ i18n.pick(p.description) }}</p>
       <div class="mt-8 flex flex-wrap gap-3">
+        <a routerLink="/visualizer" [queryParams]="{ material: p.slug }" class="btn-sand">{{ i18n.t('شوفها في مكانك', 'See it in a room') }}</a>
         <a routerLink="/quote" [queryParams]="{ material: p.slug }" class="btn-navy">{{ i18n.t('اطلب عرض سعر', 'Request a Quote') }}</a>
         <a [href]="chat()" target="_blank" rel="noopener" class="btn-line">{{ i18n.t('استفسر على واتساب', 'Ask on WhatsApp') }}</a>
       </div>

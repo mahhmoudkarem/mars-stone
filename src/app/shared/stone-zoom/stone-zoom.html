@@ -1,0 +1,7 @@
+<button type="button" class="wm relative block w-full overflow-hidden rounded-lg bg-sand" [class]="zoomed() ? 'cursor-zoom-out touch-none' : 'cursor-zoom-in'"
+        [attr.aria-pressed]="zoomed()" [attr.aria-label]="i18n.t('تكبير الخامة', 'Zoom the material')"
+        (click)="zoomed.set(!zoomed())" (pointermove)="move($event)" (pointerleave)="leave($event)">
+  <img [src]="src()" [alt]="alt()" draggable="false" class="aspect-[4/3] w-full object-cover transition-transform duration-300"
+       [style.transform]="zoomed() ? 'scale(2.8)' : 'none'" [style.transform-origin]="origin()">
+</button>
+<p class="mt-2 text-center text-xs text-ink/60">{{ i18n.t('اضغط على الصورة للتكبير وحرّك عليها', 'Tap the image to zoom, then move over it') }}</p>

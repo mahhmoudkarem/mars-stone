@@ -4,11 +4,22 @@
 
 .hero-photo { animation: zoom-out 2.4s cubic-bezier(.2, .7, .2, 1) both; }
 
-/* navy shade on the text side */
-.hero-shade { background: linear-gradient(to left, rgb(21 24 43 / .94) 25%, rgb(35 47 99 / .65) 60%, rgb(35 47 99 / .15)); }
-:host-context([dir='ltr']) .hero-shade { background: linear-gradient(to right, rgb(21 24 43 / .94) 25%, rgb(35 47 99 / .65) 60%, rgb(35 47 99 / .15)); }
+/* the photo is flipped in Arabic so its busy side stays away from the text */
+:host-context([dir='rtl']) .hero-photo { scale: -1 1; }
 
-.marquee { animation: marquee 40s linear infinite; }
+/* cream fade between the text and the photo (design 3) */
+@media (min-width: 1024px) {
+  .hero-media { mask-image: linear-gradient(to right, transparent, #000 40%); }
+  :host-context([dir='rtl']) .hero-media { mask-image: linear-gradient(to left, transparent, #000 40%); }
+}
 
-.band { background: linear-gradient(rgb(21 24 43 / .75), rgb(21 24 43 / .75)), url('/images/band.jpg') center / cover; }
+/* category panels widen on hover */
+@media (min-width: 768px) {
+  .panel { flex: 1; transition: flex .5s ease; }
+  .panel:hover, .panel:focus-visible { flex: 1.8; }
+}
+
+.band { background: linear-gradient(rgb(17 26 58 / .78), rgb(17 26 58 / .78)), url('/images/band.jpg') center / cover; }
 @media (min-width: 1024px) { .band { background-attachment: fixed; } }
+
+.cartouche { display: flex; width: 180px; height: 80px; align-items: center; justify-content: center; padding-right: 16px; background: url('/motifs/cartouche.svg') center / contain no-repeat; direction: ltr; }

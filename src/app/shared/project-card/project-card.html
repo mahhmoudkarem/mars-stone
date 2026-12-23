@@ -1,5 +1,5 @@
 <a [routerLink]="['/projects', project().slug]" class="group block overflow-hidden rounded-lg border border-navy/10 bg-white transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl">
-  <div class="aspect-[4/3] overflow-hidden bg-sand">
+  <div class="wm relative aspect-[4/3] overflow-hidden bg-sand">
     <img [src]="project().images[0]" [alt]="i18n.pick(project().title)" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-110">
   </div>
   <h3 class="p-4 font-bold text-navy transition-colors group-hover:text-gold">{{ i18n.pick(project().title) }}</h3>

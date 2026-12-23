@@ -1,3 +1,4 @@
+import { StoneZoom } from '../../shared/stone-zoom/stone-zoom';
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../../core/i18n';
@@ -6,7 +7,7 @@ import { whatsapp } from '../../core/data';
 
 @Component({
   selector: 'app-product-details',
-  imports: [RouterLink],
+  imports: [StoneZoom, RouterLink],
   templateUrl: './product-details.html',
   styleUrl: './product-details.css',
 })

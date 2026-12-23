@@ -1,21 +1,27 @@
-<section class="relative isolate flex min-h-[calc(100svh-5rem)] items-center overflow-hidden bg-navy text-white">
-  <img [src]="heroPhoto()" (error)="heroPhoto.set('images/hero.jpg')" alt="" fetchpriority="high"
-       class="hero-photo absolute inset-0 -z-20 h-full w-full object-cover">
-  <div class="hero-shade absolute inset-0 -z-10"></div>
-  <div class="container-x py-20">
-    <div class="max-w-xl">
-      <p class="fade-up text-xs font-bold tracking-[0.35em] text-sand" dir="ltr">MARS STONE</p>
-      <h1 class="fade-up mt-4 text-4xl font-extrabold leading-tight [animation-delay:150ms] sm:text-6xl sm:leading-[1.2]">{{ i18n.t('تصنيع الرخام والجرانيت', 'Marble & Granite Manufacturing') }}</h1>
-      <p class="fade-up mt-5 text-lg text-white/85 [animation-delay:300ms]">{{ i18n.t('من البلوك الخام إلى ألواح فاخرة، بدقة وجودة.', 'From raw blocks to premium slabs, with precision and quality.') }}</p>
-      <div class="fade-up mt-9 flex flex-wrap gap-3 [animation-delay:450ms]">
-        <a routerLink="/quote" class="btn-sand">{{ i18n.t('اطلب عرض سعر', 'Request a Quote') }}</a>
-        <a routerLink="/factory" class="btn border border-white/60 text-white hover:bg-white hover:text-navy">{{ i18n.t('مصنعنا', 'Our Factory') }}</a>
+<section class="relative overflow-hidden bg-off">
+  <div class="relative lg:min-h-[calc(100svh-5rem)]">
+    <div class="hero-media wm relative h-80 overflow-hidden lg:absolute lg:inset-y-0 lg:end-0 lg:h-auto lg:w-[54%]">
+      <img src="images/hero.jpg" alt="" fetchpriority="high" class="hero-photo h-full w-full object-cover">
+    </div>
+    <div class="container-x relative flex items-center py-12 lg:min-h-[calc(100svh-5rem)]">
+      <div class="max-w-xl">
+        <p class="fade-up text-xs font-bold tracking-[0.35em] text-gold" dir="ltr">MARS STONE</p>
+        <h1 class="fade-up mt-4 text-balance font-display text-4xl font-bold leading-tight text-navy [animation-delay:150ms] sm:text-5xl sm:leading-[1.4]">{{ i18n.t('حجر طبيعي لمساحات لا يحدها زمن', 'Natural Stone for Timeless Spaces') }}</h1>
+        <p class="fade-up mt-5 text-lg [animation-delay:300ms]">{{ i18n.t('رخام وجرانيت يضيفون الأناقة والمتانة والقيمة لكل مشروع.', 'Premium marble and granite that bring elegance, durability and value to every project.') }}</p>
+        <div class="fade-up mt-9 flex flex-wrap gap-3 [animation-delay:450ms]">
+          <a routerLink="/products" class="btn-navy">{{ i18n.t('استعرض خاماتنا', 'Explore Our Materials') }}</a>
+          <a routerLink="/quote" class="btn-line">{{ i18n.t('اطلب عرض سعر', 'Request a Quote') }}</a>
+        </div>
       </div>
     </div>
   </div>
+  <svg class="absolute bottom-0 h-16 w-full text-off" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor" opacity=".5" d="M0 10C300 90 700 70 1000 40s360-20 440-10v50H0z" />
+    <path fill="currentColor" d="M0 34C320 96 720 86 1020 56s340-18 420-6v30H0z" />
+  </svg>
 </section>
 
-<section class="border-b border-navy/10 bg-white">
+<section class="border-b border-navy/10 bg-off">
   <ul class="container-x grid grid-cols-2 gap-4 py-6 text-sm font-bold text-navy md:grid-cols-4">
     @for (f of features; track f.en) {
       <li [appReveal]="$index * 100" class="flex items-center justify-center gap-3">
@@ -26,42 +32,86 @@
   </ul>
 </section>
 
-<div class="overflow-hidden bg-sand py-4" dir="ltr" aria-hidden="true">
-  <div class="marquee flex w-max">
-    @for (copy of [0, 1]; track copy) {
-      @for (m of materials; track m.slug) {
-        <span class="whitespace-nowrap px-8 text-sm font-bold text-navy">{{ i18n.pick(m.name) }} <span class="ms-14 text-gold">◆</span></span>
-      }
-    }
-  </div>
-</div>
-
-<section class="container-x pt-14">
-  <div class="mb-6 flex items-end justify-between">
-    <h2 appReveal class="title">{{ i18n.t('منتجاتنا', 'Our Products') }}</h2>
-    <a routerLink="/products" class="text-sm font-bold text-navy">{{ i18n.t('عرض الكل', 'View All') }}</a>
-  </div>
-  <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-    @for (tile of tiles; track tile.image) {
-      <a [appReveal]="$index * 100" [routerLink]="tile.path" class="group relative block overflow-hidden rounded-lg bg-sand">
-        <img [src]="tile.image" [alt]="i18n.pick(tile)" loading="lazy" class="aspect-[3/2] w-full object-cover transition duration-700 group-hover:scale-110">
-        <span class="absolute bottom-2 start-2 rounded bg-white px-3 py-1 text-sm font-bold text-navy">{{ i18n.pick(tile) }}</span>
+<section class="container-x pt-16 text-center">
+  <app-pharaoh-divider appReveal />
+  <h2 appReveal class="mt-3 font-display text-3xl font-bold text-navy">{{ i18n.t('خاماتنا', 'Our Materials') }}</h2>
+  <div class="mt-8 flex flex-col gap-2 md:h-[28rem] md:flex-row">
+    @for (c of categories; track c.id) {
+      <a [appReveal]="$index * 150" routerLink="/products" [queryParams]="{ category: c.id }"
+         class="wm panel group relative block h-44 overflow-hidden text-start md:h-auto">
+        <img [src]="c.image" [alt]="i18n.pick(c.name)" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+        <span class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent"></span>
+        <span class="absolute bottom-0 start-0 p-6 text-white">
+          <span class="block text-sm font-bold text-gold">0{{ $index + 1 }}</span>
+          <span class="block font-display text-2xl font-bold">{{ i18n.pick(c.name) }}</span>
+        </span>
       </a>
     }
   </div>
 </section>
 
+<div class="frieze mt-20"></div>
+<section class="relative overflow-hidden bg-navy py-20 text-white">
+  <img src="motifs/pyramids.svg" alt="" class="pointer-events-none absolute inset-x-0 bottom-0 mx-auto w-full max-w-4xl opacity-20">
+  <div class="container-x relative">
+    <div appReveal class="mx-auto max-w-2xl text-center">
+      <app-pharaoh-divider />
+      <h2 class="mt-3 font-display text-3xl font-bold text-sand sm:text-4xl">{{ i18n.t('من أرض الفراعنة', 'From the Land of the Pharaohs') }}</h2>
+      <p class="mt-4 leading-8 text-white/85">{{ i18n.t('عرف المصريون القدماء أسرار الحجر من آلاف السنين: قطعوه ونقلوه وصقلوه، وبنوا به آثاراً ما زالت واقفة. ومن نفس الأرض نختار خاماتنا.', 'Thousands of years ago the Egyptians mastered stone: they quarried, moved and polished it, and built monuments that still stand. We source from the same land.') }}</p>
+    </div>
+    <ol class="mt-12 grid gap-5 md:grid-cols-3">
+      @for (h of heritage; track h.title.en) {
+        <li [appReveal]="$index * 180" class="rounded-lg border border-gold/50 bg-ink/70 p-6">
+          <h3 class="font-display text-xl font-bold text-gold">{{ i18n.pick(h.title) }}</h3>
+          <p class="mt-3 text-sm leading-7 text-white/80">{{ i18n.pick(h.body) }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+<div class="frieze"></div>
+
 <section class="container-x pt-16">
-  <h2 appReveal class="title mb-6">{{ i18n.t('خامات مختارة', 'Featured Materials') }}</h2>
+  <div class="mb-6 flex items-end justify-between">
+    <h2 appReveal class="title">{{ i18n.t('خامات مختارة', 'Featured Materials') }}</h2>
+    <a routerLink="/products" class="text-sm font-bold text-navy">{{ i18n.t('عرض الكل', 'View All') }}</a>
+  </div>
   <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
     @for (p of products; track p.slug) { <app-product-card [product]="p" [appReveal]="$index * 100" /> }
   </div>
 </section>
 
-<section class="container-x pt-16">
-  <h2 appReveal class="title mb-6">{{ i18n.t('من سابقة أعمالنا', 'Recent Projects') }}</h2>
+<section class="container-x pt-20">
+  <h2 appReveal class="title mb-8">{{ i18n.t('من المحجر لبيتك', 'From Quarry to Home') }}</h2>
+  <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    @for (s of steps; track s.en) {
+      <li [appReveal]="$index * 150" data-anim="side" class="text-center">
+        <span class="cartouche mx-auto font-display text-3xl text-navy">0{{ $index + 1 }}</span>
+        <p class="mt-3 font-bold text-navy">{{ i18n.pick(s) }}</p>
+      </li>
+    }
+  </ol>
+</section>
+
+<section class="container-x pt-20">
+  <h2 appReveal class="title mb-8">{{ i18n.t('استخدامات الحجر', 'Where Stone Works') }}</h2>
+  <div class="grid grid-cols-2 border-s border-t border-navy/15 lg:grid-cols-4">
+    @for (u of uses; track u.en) {
+      <div [appReveal]="$index * 120" class="flex items-center gap-4 border-b border-e border-navy/15 p-6">
+        <svg viewBox="0 0 48 48" class="size-10 shrink-0 text-gold" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path [attr.d]="u.icon" /></svg>
+        <p class="font-display text-lg font-bold text-navy">{{ i18n.pick(u) }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="container-x pt-20">
+  <div class="mb-6 flex items-end justify-between">
+    <h2 appReveal class="title">{{ i18n.t('من سابقة أعمالنا', 'Recent Projects') }}</h2>
+    <a routerLink="/projects" class="text-sm font-bold text-navy">{{ i18n.t('كل الأعمال', 'All Projects') }}</a>
+  </div>
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    @for (p of projects; track p.slug) { <app-project-card [project]="p" [appReveal]="$index * 100" /> }
+    @for (p of projects; track p.slug) { <app-project-card [project]="p" [appReveal]="$index * 120" /> }
   </div>
 </section>
 

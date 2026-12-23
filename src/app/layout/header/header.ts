@@ -22,6 +22,7 @@ export class Header {
     { path: '/', ar: 'الرئيسية', en: 'Home' },
     { path: '/about', ar: 'من نحن', en: 'About Us' },
     { path: '/products', ar: 'المنتجات', en: 'Materials' },
+    { path: '/visualizer', ar: 'جرّب الخامة', en: 'Visualizer' },
     { path: '/factory', ar: 'المصنع', en: 'Factory' },
     { path: '/projects', ar: 'سابقة الأعمال', en: 'Projects' },
     { path: '/contact', ar: 'تواصل معنا', en: 'Contact' },
