@@ -12,6 +12,36 @@
       </div>
     </div>
   </section>
+  <section class="container-x grid items-start gap-10 pb-16 lg:grid-cols-2">
+    <div>
+      <h2 class="title mb-4">{{ i18n.t('تفاصيل الخامة', 'Details') }}</h2>
+      <dl class="divide-y divide-navy/10 border-y border-navy/10">
+        @for (d of details[p.category]; track d.label.en) {
+          <div class="grid grid-cols-[7rem_1fr] gap-3 py-3">
+            <dt class="font-bold text-navy">{{ i18n.pick(d.label) }}</dt>
+            <dd class="leading-7">{{ i18n.pick(d.value) }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+    @if (p.specs; as specs) {
+      <div>
+        <h2 class="title mb-4">{{ i18n.t('المواصفات الفنية', 'Technical specs') }}</h2>
+        <table class="w-full bg-white text-sm">
+          <tbody>
+            @for (label of specLabels; track label.en; let i = $index) {
+              @if (specs[i] !== null) {
+                <tr class="border-b border-navy/10">
+                  <th scope="row" class="p-3 text-start font-bold text-navy">{{ i18n.pick(label) }}</th>
+                  <td class="p-3 text-end" dir="ltr">{{ specs[i] }}</td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
 } @else {
   <div class="container-x py-24 text-center">
     <h1 class="title">{{ i18n.t('الصفحة غير موجودة', 'Page not found') }}</h1>

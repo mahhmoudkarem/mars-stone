@@ -17,3 +17,6 @@ npm test
 - **Catalogue:** `/catalog` prints itself to PDF, so it follows `data.ts` and your photos.
 - **Colour filter:** each product has a `color` in `data.ts`; confirm them against the real slabs.
 - **Room preview:** `/visualizer` uses the product image as the stone surface.
+
+## Photos
+Photo slots are empty on purpose. Put a file at the path listed in `src/app/core/data.ts` (or `public/images/about.jpg`, `public/images/factory/*.jpg`) and it appears with the watermark.

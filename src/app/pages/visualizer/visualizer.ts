@@ -2,7 +2,7 @@ import { Component, computed, inject, input, linkedSignal, signal } from '@angul
 import { RouterLink } from '@angular/router';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { I18n } from '../../core/i18n';
-import { CATEGORIES, PRODUCTS } from '../../core/data';
+import { CATEGORIES, COLORS, PRODUCTS } from '../../core/data';
 
 @Component({
   selector: 'app-visualizer',
@@ -15,6 +15,11 @@ export class Visualizer {
   readonly material = input<string>();
   protected slug = linkedSignal(() => this.material() ?? 'galala-cream');
   protected product = computed(() => PRODUCTS.find((p) => p.slug === this.slug()) ?? PRODUCTS[0]);
+  protected hex = computed(() => COLORS.find((c) => c.id === this.product().color)?.hex);
+  // a missing photo would draw the browser's broken-image icon over the colour fill
+  protected hide(e: Event): void {
+    (e.target as SVGElement).style.display = 'none';
+  }
   protected categories = CATEGORIES;
   protected category = linkedSignal(() => this.product().category);
   protected choices = computed(() => PRODUCTS.filter((p) => p.category === this.category()));

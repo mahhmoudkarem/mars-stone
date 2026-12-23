@@ -13,6 +13,7 @@ import { PROJECTS } from '../../core/data';
 })
 export class Projects {
   protected i18n = inject(I18n);
+  protected total = PROJECTS.length;
   protected filters = [{ id: 'all', name: { ar: 'الكل', en: 'All' } }, ...[
     { id: 'villas', name: { ar: 'فيلات', en: 'Villas' } },
     { id: 'kitchens', name: { ar: 'مطابخ وحمامات', en: 'Kitchens & Baths' } },

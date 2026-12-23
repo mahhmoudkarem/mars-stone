@@ -1,7 +1,8 @@
 <section class="relative overflow-hidden bg-off">
   <div class="relative lg:min-h-[calc(100svh-5rem)]">
-    <div class="hero-media wm relative h-80 overflow-hidden lg:absolute lg:inset-y-0 lg:end-0 lg:h-auto lg:w-[54%]">
-      <img src="images/hero.jpg" alt="" fetchpriority="high" class="hero-photo h-full w-full object-cover">
+    <div class="hero-media relative h-80 overflow-hidden lg:absolute lg:inset-y-0 lg:end-0 lg:h-auto lg:w-[54%]">
+      <!-- stock photo (Unsplash License): unsplash.com/photos/Ez7fz5mavj0 - swap for the client's own photo -->
+      <img src="https://images.unsplash.com/photo-1776362355123-ca966d36e29c?auto=format&fit=crop&w=2400&q=85" alt="" fetchpriority="high" class="hero-photo h-full w-full object-cover">
     </div>
     <div class="container-x relative flex items-center py-12 lg:min-h-[calc(100svh-5rem)]">
       <div class="max-w-xl">
@@ -110,9 +111,15 @@
     <h2 appReveal class="title">{{ i18n.t('من سابقة أعمالنا', 'Recent Projects') }}</h2>
     <a routerLink="/projects" class="text-sm font-bold text-navy">{{ i18n.t('كل الأعمال', 'All Projects') }}</a>
   </div>
+  @if (!projects.length) {
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" [attr.aria-label]="i18n.t('صور الأعمال قريبًا', 'Project photos coming soon')">
+      @for (n of [1, 2, 3]; track n) { <li><img src="placeholder.svg" alt="" class="aspect-[4/3] w-full rounded-lg object-cover"></li> }
+    </ul>
+  } @else {
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     @for (p of projects; track p.slug) { <app-project-card [project]="p" [appReveal]="$index * 120" /> }
   </div>
+  }
 </section>
 
 <section class="band mt-20 py-24 text-center text-white">

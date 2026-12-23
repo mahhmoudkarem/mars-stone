@@ -1,5 +1,10 @@
-<app-page-header [heading]="i18n.t('سابقة الأعمال', 'Projects')" [text]="i18n.t('نماذج من الأعمال.', 'A selection of our work.')" />
+<app-page-header [heading]="i18n.t('سابقة الأعمال', 'Projects')" [text]="total ? i18n.t('نماذج من الأعمال.', 'A selection of our work.') : i18n.t('صور أعمال التشطيب هتتضاف قريبًا.', 'Photos of our finishing work are coming soon.')" />
 <section class="container-x py-12">
+  @if (!total) {
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" [attr.aria-label]="i18n.t('صور الأعمال قريبًا', 'Project photos coming soon')">
+      @for (n of [1, 2, 3, 4, 5, 6]; track n) { <li><img src="placeholder.svg" alt="" class="aspect-[4/3] w-full rounded-lg object-cover"></li> }
+    </ul>
+  } @else {
   <div class="mb-8 flex flex-wrap gap-2">
     @for (c of filters; track c.id) {
       <button type="button" (click)="active.set(c.id)" [attr.aria-pressed]="active() === c.id"
@@ -9,4 +14,5 @@
   <div class="grid grid-cols-2 gap-4 lg:grid-cols-3">
     @for (project of visible(); track project.slug; let i = $index) { <app-project-card [project]="project" [appReveal]="(i % 4) * 90" /> }
   </div>
+  }
 </section>

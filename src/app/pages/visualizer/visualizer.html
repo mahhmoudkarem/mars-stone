@@ -10,7 +10,10 @@
     <svg viewBox="0 0 800 500" class="w-full rounded-lg shadow-xl" role="img" [attr.aria-label]="i18n.pick(product().name)">
       <defs>
         <pattern id="stone" patternUnits="userSpaceOnUse" width="400" height="300">
-          <image [attr.href]="product().image" width="400" height="300" preserveAspectRatio="xMidYMid slice" />
+          <rect width="400" height="300" [attr.fill]="hex()" />
+          @for (src of [product().image]; track src) {
+            <image [attr.href]="src" width="400" height="300" preserveAspectRatio="xMidYMid slice" (error)="hide($event)" />
+          }
         </pattern>
         <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#000" stop-opacity="0" /><stop offset="1" stop-color="#000" stop-opacity=".35" />
@@ -66,6 +69,7 @@
         <button type="button" (click)="slug.set(p.slug)" [attr.aria-pressed]="slug() === p.slug" [attr.aria-label]="i18n.pick(p.name)" [title]="i18n.pick(p.name)"
                 class="overflow-hidden rounded" [class.ring-2]="slug() === p.slug" [class.ring-navy]="slug() === p.slug">
           <img [src]="p.image" alt="" loading="lazy" class="aspect-square w-full object-cover">
+          <span class="block truncate text-xs">{{ i18n.pick(p.name) }}</span>
         </button>
       }
     </div>

@@ -2,7 +2,7 @@ import { StoneZoom } from '../../shared/stone-zoom/stone-zoom';
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../../core/i18n';
-import { PRODUCTS } from '../../core/data';
+import { DETAILS, PRODUCTS, SPEC_LABELS } from '../../core/data';
 import { whatsapp } from '../../core/data';
 
 @Component({
@@ -13,6 +13,8 @@ import { whatsapp } from '../../core/data';
 })
 export class ProductDetails {
   protected i18n = inject(I18n);
+  protected details = DETAILS;
+  protected specLabels = SPEC_LABELS;
   readonly slug = input.required<string>();
   protected product = computed(() => PRODUCTS.find((p) => p.slug === this.slug()));
   protected chat = computed(() => {

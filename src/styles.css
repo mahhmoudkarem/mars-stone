@@ -80,6 +80,9 @@ body { @apply bg-off text-ink antialiased; }
   print-color-adjust: exact;
 }
 
+/* no watermark on an empty slot */
+.wm:has(img.is-missing)::after { content: none; }
+
 @media print {
   app-header, app-footer { display: none !important; }
 }
