@@ -4,22 +4,21 @@ import { Reveal } from '../../shared/reveal';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ProductCard } from '../../shared/product-card/product-card';
-import { ProjectCard } from '../../shared/project-card/project-card';
 import { I18n } from '../../core/i18n';
 import { PRODUCTS } from '../../core/data';
-import { PROJECTS } from '../../core/data';
+import { PROJECT_PHOTOS } from '../../core/photos';
 
 @Component({
   selector: 'app-home',
-  imports: [PharaohDivider, Reveal, RouterLink, ProductCard, ProjectCard],
+  imports: [PharaohDivider, Reveal, RouterLink, ProductCard],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
 export class Home {
   protected i18n = inject(I18n);
   protected categories = CATEGORIES;
-  protected products = PRODUCTS.filter((p) => ['galala-cream', 'sunny-light', 'black-aswan', 'red-aswan'].includes(p.slug));
-  protected projects = PROJECTS.slice(0, 3);
+  protected products = PRODUCTS.filter((p) => ['taj-mahal', 'black-galaxy', 'calacatta', 'van-gogh'].includes(p.slug));
+  protected projects = ['38', '28', '18', '56', '3', '63'].map((n) => PROJECT_PHOTOS.find((p) => p.src.endsWith(`/g-${n}.jpg`))!);
   protected features = [
     { ar: 'مصنعنا الخاص', en: 'Own Factory', icon: 'M3 21V9l6 4V9l6 4V4h4l2 17zM7 17h2m4 0h2' },
     { ar: 'مخزون كبير', en: 'Large Stock', icon: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5' },

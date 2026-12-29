@@ -13,7 +13,7 @@ import { CATEGORIES, COLORS, PRODUCTS } from '../../core/data';
 export class Visualizer {
   protected i18n = inject(I18n);
   readonly material = input<string>();
-  protected slug = linkedSignal(() => this.material() ?? 'galala-cream');
+  protected slug = linkedSignal(() => this.material() ?? 'calacatta');
   protected product = computed(() => PRODUCTS.find((p) => p.slug === this.slug()) ?? PRODUCTS[0]);
   protected hex = computed(() => COLORS.find((c) => c.id === this.product().color)?.hex);
   // a missing photo would draw the browser's broken-image icon over the colour fill

@@ -1,8 +1,8 @@
 // Edit products and projects here. Images live in public/images (same file names).
 import { Text } from './i18n';
+import { IMPORTED } from './imported';
 
 export interface Product { slug: string; category: string; color: string; name: Text; description: Text; image: string; specs?: (number | null)[] }
-export interface Project { slug: string; category: string; title: Text; description: Text; images: string[] }
 
 export const COMPANY = {
   phones: ['01029529582', '01114611155'],
@@ -17,9 +17,12 @@ export const whatsapp = (message: string) =>
   `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(message)}`;
 
 export const CATEGORIES: { id: string; name: Text; image: string }[] = [
-  { id: 'marble', name: { ar: 'رخام مصري', en: 'Egyptian Marble' }, image: 'images/products/galala-cream.jpg' },
-  { id: 'granite', name: { ar: 'جرانيت مصري', en: 'Egyptian Granite' }, image: 'images/products/red-aswan.jpg' },
-  { id: 'imported', name: { ar: 'مستوردات', en: 'Imported' }, image: 'images/products/turkish-carrara.jpg' },
+  { id: 'marble', name: { ar: 'رخام مصري', en: 'Egyptian Marble' }, image: 'images/factory/g-23-t.jpg' },
+  { id: 'granite', name: { ar: 'جرانيت مصري', en: 'Egyptian Granite' }, image: 'images/factory/g-72-t.jpg' },
+  { id: 'marble-imported', name: { ar: 'رخام مستورد', en: 'Imported Marble' }, image: 'images/products/calacatta.jpg' },
+  { id: 'granite-imported', name: { ar: 'جرانيت مستورد', en: 'Imported Granite' }, image: 'images/products/azul-bahia.jpg' },
+  { id: 'quartz-natural', name: { ar: 'كوارتز طبيعي', en: 'Natural Quartz' }, image: 'images/products/taj-mahal.jpg' },
+  { id: 'quartz-engineered', name: { ar: 'كوارتز صناعي', en: 'Engineered Quartz' }, image: 'images/products/stonex-quartz.jpg' },
 ];
 
 // Order of the values in Product.specs
@@ -53,7 +56,27 @@ export const DETAILS: Record<string, { label: Text; value: Text }[]> = {
     { ar: 'لامع، رمل، حراري', en: 'Polished, sandblasted, flamed' },
     { ar: 'أسطح المطابخ، السلالم، الأرضيات، اللاندسكيب، الأرصفة، التصميم الداخلي والخارجي', en: 'Kitchen counters, stairs, flooring, landscaping, paving, interior and exterior design' },
   ),
-  imported: [{ label: { ar: 'المنشأ', en: 'Origin' }, value: { ar: 'تركيا', en: 'Turkey' } }],
+  'marble-imported': [
+    { label: { ar: 'النوع', en: 'Type' }, value: { ar: 'رخام طبيعي مستورد', en: 'Imported natural marble' } },
+    { label: { ar: 'الاستخدامات', en: 'Uses' }, value: { ar: 'الأرضيات والحوائط والسلالم والديكور الداخلي', en: 'Floors, walls, stairs and interior features' } },
+    forms,
+  ],
+  'granite-imported': [
+    { label: { ar: 'النوع', en: 'Type' }, value: { ar: 'جرانيت طبيعي مستورد', en: 'Imported natural granite' } },
+    { label: { ar: 'الاستخدامات', en: 'Uses' }, value: { ar: 'أسطح المطابخ والسلالم والأرضيات والواجهات', en: 'Kitchen counters, stairs, floors and facades' } },
+    forms,
+    features,
+  ],
+  'quartz-natural': [
+    { label: { ar: 'النوع', en: 'Type' }, value: { ar: 'كوارتز طبيعي (كوارتزيت)', en: 'Natural quartz (quartzite)' } },
+    { label: { ar: 'الاستخدامات', en: 'Uses' }, value: { ar: 'أسطح المطابخ والحوائط المميزة والأرضيات', en: 'Kitchen counters, feature walls and floors' } },
+    forms,
+  ],
+  'quartz-engineered': [
+    { label: { ar: 'النوع', en: 'Type' }, value: { ar: 'كوارتز صناعي', en: 'Engineered quartz' } },
+    { label: { ar: 'الاستخدامات', en: 'Uses' }, value: { ar: 'أسطح المطابخ والحمامات وأسطح العمل', en: 'Kitchen and bathroom counters and worktops' } },
+    { label: { ar: 'العناية', en: 'Care' }, value: { ar: 'سطح غير مسامي سهل التنظيف، ويُفضّل وضع قاعدة تحت الأواني الساخنة', en: 'Non-porous and easy to clean; use a trivet under hot pans' } },
+  ],
 };
 
 export const COLORS: { id: string; hex: string; name: Text }[] = [
@@ -66,6 +89,8 @@ export const COLORS: { id: string; hex: string; name: Text }[] = [
   { id: 'red', hex: '#8d4a3e', name: { ar: 'أحمر', en: 'Red' } },
   { id: 'pink', hex: '#c9a296', name: { ar: 'وردي', en: 'Pink' } },
   { id: 'green', hex: '#59685a', name: { ar: 'أخضر', en: 'Green' } },
+  { id: 'blue', hex: '#3f6491', name: { ar: 'أزرق', en: 'Blue' } },
+  { id: 'purple', hex: '#77607e', name: { ar: 'بنفسجي', en: 'Purple' } },
 ];
 
 export const PRODUCTS: Product[] = [
@@ -123,24 +148,5 @@ export const PRODUCTS: Product[] = [
     description: { ar: 'أخضر. للأسطح والسلالم والأرضيات داخلياً وخارجياً، بتشطيب لامع أو رملي أو ملهب.', en: 'Green. For worktops, stairs and floors indoors or out; polished, sandblasted or flamed.' }, specs: [0.08, 2400, 24800, 2200, 40.6, 2649] },
   { slug: 'white-safaga', category: 'granite', color: 'white', name: { ar: 'أبيض سفاجا', en: 'White Safaga' }, image: 'images/products/white-safaga.jpg',
     description: { ar: 'أبيض محبب. للأسطح والسلالم والأرضيات داخلياً وخارجياً، بتشطيب لامع أو رملي أو ملهب.', en: 'Speckled white. For worktops, stairs and floors indoors or out; polished, sandblasted or flamed.' }, specs: [0.12, 2600, 21300, 2000, 38.1, 2627] },
-  { slug: 'beige-burdur', category: 'imported', color: 'beige', name: { ar: 'بيج بوردور', en: 'Burdur Beige' }, image: 'images/products/beige-burdur.jpg',
-    description: { ar: 'بيج تركي ناعم. خامة مستوردة للتشطيبات المميزة.', en: 'Soft Turkish beige. An imported material for distinctive finishes.' } },
-  { slug: 'limra', category: 'imported', color: 'beige', name: { ar: 'ليمرا', en: 'Limra' }, image: 'images/products/limra.jpg',
-    description: { ar: 'حجر كريمي فاتح. خامة مستوردة للتشطيبات المميزة.', en: 'Light cream stone. An imported material for distinctive finishes.' } },
-  { slug: 'milas-new-york', category: 'imported', color: 'white', name: { ar: 'ميلاس نيويورك', en: 'Milas New York' }, image: 'images/products/milas-new-york.jpg',
-    description: { ar: 'أبيض بخطوط رمادية. خامة مستوردة للتشطيبات المميزة.', en: 'White with grey lines. An imported material for distinctive finishes.' } },
-  { slug: 'mugla-white', category: 'imported', color: 'white', name: { ar: 'موغلا أبيض', en: 'Mugla White' }, image: 'images/products/mugla-white.jpg',
-    description: { ar: 'أبيض صافي. خامة مستوردة للتشطيبات المميزة.', en: 'Clean white. An imported material for distinctive finishes.' } },
-  { slug: 'onyx', category: 'imported', color: 'yellow', name: { ar: 'أونيكس', en: 'Onyx' }, image: 'images/products/onyx.jpg',
-    description: { ar: 'حجر نصف شفاف للإضاءة. خامة مستوردة للتشطيبات المميزة.', en: 'Translucent stone for backlighting. An imported material for distinctive finishes.' } },
-  { slug: 'travertine', category: 'imported', color: 'beige', name: { ar: 'ترافرتين', en: 'Travertine' }, image: 'images/products/travertine.jpg',
-    description: { ar: 'بيج بملمس طبيعي. خامة مستوردة للتشطيبات المميزة.', en: 'Natural textured beige. An imported material for distinctive finishes.' } },
-  { slug: 'tundra-grey', category: 'imported', color: 'grey', name: { ar: 'تندرا جراي', en: 'Tundra Grey' }, image: 'images/products/tundra-grey.jpg',
-    description: { ar: 'رمادي ناعم. خامة مستوردة للتشطيبات المميزة.', en: 'Smooth grey. An imported material for distinctive finishes.' } },
-  { slug: 'turkish-carrara', category: 'imported', color: 'white', name: { ar: 'كرارة تركي', en: 'Turkish Carrara' }, image: 'images/products/turkish-carrara.jpg',
-    description: { ar: 'أبيض بعروق رمادية. خامة مستوردة للتشطيبات المميزة.', en: 'White with grey veins. An imported material for distinctive finishes.' } },
+  ...IMPORTED,
 ];
-
-// Empty until the client sends photos of real finishing work. Put the files in public/images/projects and add:
-// { slug: 'villa', category: 'villas', title: { ar: '', en: '' }, description: { ar: '', en: '' }, images: ['images/projects/villa-1.jpg'] }
-export const PROJECTS: Project[] = [];

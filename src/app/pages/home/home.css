@@ -4,22 +4,10 @@
 
 .hero-photo { animation: zoom-out 2.4s cubic-bezier(.2, .7, .2, 1) both; }
 
-/* the photo is flipped in Arabic so its busy side stays away from the text */
-:host-context([dir='rtl']) .hero-photo { scale: -1 1; }
-
-/* the placeholder has text: never mirror it */
-:host-context([dir='rtl']) .hero-photo.is-missing { scale: none; }
-
 /* cream fade between the text and the photo (design 3) */
 @media (min-width: 1024px) {
   .hero-media { mask-image: linear-gradient(to right, transparent, #000 40%); }
   :host-context([dir='rtl']) .hero-media { mask-image: linear-gradient(to left, transparent, #000 40%); }
-}
-
-/* category panels widen on hover */
-@media (min-width: 768px) {
-  .panel { flex: 1; transition: flex .5s ease; }
-  .panel:hover, .panel:focus-visible { flex: 1.8; }
 }
 
 .band { background: linear-gradient(rgb(17 26 58 / .78), rgb(17 26 58 / .78)), var(--color-navy); }

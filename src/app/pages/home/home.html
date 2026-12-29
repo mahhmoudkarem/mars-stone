@@ -1,14 +1,13 @@
 <section class="relative overflow-hidden bg-off">
   <div class="relative lg:min-h-[calc(100svh-5rem)]">
     <div class="hero-media relative h-80 overflow-hidden lg:absolute lg:inset-y-0 lg:end-0 lg:h-auto lg:w-[54%]">
-      <!-- stock photo (Unsplash License): unsplash.com/photos/Ez7fz5mavj0 - swap for the client's own photo -->
-      <img src="https://images.unsplash.com/photo-1776362355123-ca966d36e29c?auto=format&fit=crop&w=2400&q=85" alt="" fetchpriority="high" class="hero-photo h-full w-full object-cover">
+      <img src="images/hero.jpg" alt="" fetchpriority="high" class="hero-photo h-full w-full object-cover">
     </div>
     <div class="container-x relative flex items-center py-12 lg:min-h-[calc(100svh-5rem)]">
       <div class="max-w-xl">
         <p class="fade-up text-xs font-bold tracking-[0.35em] text-gold" dir="ltr">MARS STONE</p>
         <h1 class="fade-up mt-4 text-balance font-display text-4xl font-bold leading-tight text-navy [animation-delay:150ms] sm:text-5xl sm:leading-[1.4]">{{ i18n.t('حجر طبيعي لمساحات لا يحدها زمن', 'Natural Stone for Timeless Spaces') }}</h1>
-        <p class="fade-up mt-5 text-lg [animation-delay:300ms]">{{ i18n.t('رخام وجرانيت يضيفون الأناقة والمتانة والقيمة لكل مشروع.', 'Premium marble and granite that bring elegance, durability and value to every project.') }}</p>
+        <p class="fade-up mt-5 text-lg [animation-delay:300ms]">{{ i18n.t('رخام وجرانيت وكوارتز يضيفون الأناقة والمتانة والقيمة لكل مشروع.', 'Premium marble, granite and quartz that bring elegance, durability and value to every project.') }}</p>
         <div class="fade-up mt-9 flex flex-wrap gap-3 [animation-delay:450ms]">
           <a routerLink="/products" class="btn-navy">{{ i18n.t('استعرض خاماتنا', 'Explore Our Materials') }}</a>
           <a routerLink="/quote" class="btn-line">{{ i18n.t('اطلب عرض سعر', 'Request a Quote') }}</a>
@@ -36,15 +35,16 @@
 <section class="container-x pt-16 text-center">
   <app-pharaoh-divider appReveal />
   <h2 appReveal class="mt-3 font-display text-3xl font-bold text-navy">{{ i18n.t('خاماتنا', 'Our Materials') }}</h2>
-  <div class="mt-8 flex flex-col gap-2 md:h-[28rem] md:flex-row">
+  <div class="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3">
     @for (c of categories; track c.id) {
       <a [appReveal]="$index * 150" routerLink="/products" [queryParams]="{ category: c.id }"
-         class="wm panel group relative block h-44 overflow-hidden text-start md:h-auto">
+         class="wm group relative block h-48 overflow-hidden rounded-lg text-start md:h-64">
         <img [src]="c.image" [alt]="i18n.pick(c.name)" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
         <span class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent"></span>
-        <span class="absolute bottom-0 start-0 p-6 text-white">
+        <span class="absolute start-0 top-0 h-full w-full bg-ink/10"></span>
+        <span class="absolute bottom-10 start-0 p-4 text-white md:p-6">
           <span class="block text-sm font-bold text-gold">0{{ $index + 1 }}</span>
-          <span class="block font-display text-2xl font-bold">{{ i18n.pick(c.name) }}</span>
+          <span class="block font-display text-lg font-bold md:text-2xl">{{ i18n.pick(c.name) }}</span>
         </span>
       </a>
     }
@@ -111,15 +111,13 @@
     <h2 appReveal class="title">{{ i18n.t('من سابقة أعمالنا', 'Recent Projects') }}</h2>
     <a routerLink="/projects" class="text-sm font-bold text-navy">{{ i18n.t('كل الأعمال', 'All Projects') }}</a>
   </div>
-  @if (!projects.length) {
-    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" [attr.aria-label]="i18n.t('صور الأعمال قريبًا', 'Project photos coming soon')">
-      @for (n of [1, 2, 3]; track n) { <li><img src="placeholder.svg" alt="" class="aspect-[4/3] w-full rounded-lg object-cover"></li> }
-    </ul>
-  } @else {
-  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    @for (p of projects; track p.slug) { <app-project-card [project]="p" [appReveal]="$index * 120" /> }
+  <div class="grid grid-cols-2 gap-3 lg:grid-cols-3">
+    @for (p of projects; track p.src) {
+      <a [appReveal]="$index * 100" routerLink="/projects" class="wm relative block aspect-[4/5] overflow-hidden rounded-lg bg-sand">
+        <img [src]="p.thumb" [alt]="i18n.t('من سابقة أعمالنا', 'From our projects')" loading="lazy" class="h-full w-full object-cover transition duration-500 hover:scale-105">
+      </a>
+    }
   </div>
-  }
 </section>
 
 <section class="band mt-20 py-24 text-center text-white">

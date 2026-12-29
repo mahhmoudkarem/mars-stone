@@ -6,7 +6,6 @@ export const routes: Routes = [
   { path: 'products', loadComponent: () => import('./pages/products/products').then((m) => m.Products) },
   { path: 'products/:slug', loadComponent: () => import('./pages/product-details/product-details').then((m) => m.ProductDetails) },
   { path: 'projects', loadComponent: () => import('./pages/projects/projects').then((m) => m.Projects) },
-  { path: 'projects/:slug', loadComponent: () => import('./pages/project-details/project-details').then((m) => m.ProjectDetails) },
   { path: 'factory', loadComponent: () => import('./pages/factory/factory').then((m) => m.Factory) },
   { path: 'quote', loadComponent: () => import('./pages/quote/quote').then((m) => m.Quote) },
   { path: 'contact', loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact) },
