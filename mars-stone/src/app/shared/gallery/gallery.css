@@ -1,0 +1,6 @@
+:host {
+  display: block;
+}
+
+.lightbox { margin: auto; max-width: 96vw; max-height: 96svh; padding: .5rem; background: transparent; border: 0; }
+.lightbox::backdrop { background: rgb(17 26 58 / .92); }

@@ -1,0 +1,30 @@
+<div class="mb-8 flex flex-wrap justify-center gap-2">
+  <button type="button" (click)="active.set('all')" [attr.aria-pressed]="active() === 'all'" [class]="active() === 'all' ? 'btn-navy' : 'btn-line'">{{ i18n.t('الكل', 'All') }}</button>
+  @for (g of groups(); track g.id) {
+    <button type="button" (click)="active.set(g.id)" [attr.aria-pressed]="active() === g.id" [class]="active() === g.id ? 'btn-navy' : 'btn-line'">{{ i18n.pick(g.name) }}</button>
+  }
+</div>
+
+<ul class="columns-2 gap-3 md:columns-3 lg:columns-4">
+  @for (p of visible(); track p.src; let i = $index) {
+    <li class="mb-3 break-inside-avoid">
+      <button type="button" (click)="open(i)" class="wm group relative block w-full overflow-hidden rounded-lg bg-sand" [attr.aria-label]="i18n.t('تكبير الصورة', 'Enlarge photo') + ' ' + (i + 1)">
+        <img [src]="p.thumb" [alt]="label(p)" [width]="p.width" [height]="p.height" loading="lazy" class="h-auto w-full transition duration-500 group-hover:scale-105">
+      </button>
+    </li>
+  }
+</ul>
+
+<dialog #dialog class="lightbox" (keydown)="key($event)" (click)="$event.target === dialog && close()">
+  @if (current(); as p) {
+    <figure class="wm relative">
+      <img [src]="p.src" [alt]="label(p)" class="block max-h-[82svh] max-w-[92vw]">
+    </figure>
+    <div class="mt-3 flex items-center justify-between gap-3 text-white">
+      <button type="button" class="btn-sand" (click)="step(-1)">{{ i18n.t('السابقة', 'Previous') }}</button>
+      <span class="text-sm" aria-live="polite">{{ label(p) }} · <bdi dir="ltr">{{ index() + 1 }} / {{ visible().length }}</bdi></span>
+      <button type="button" class="btn-sand" (click)="step(1)">{{ i18n.t('التالية', 'Next') }}</button>
+    </div>
+    <button type="button" class="absolute end-2 top-2 z-10 size-10 rounded-full bg-ink/80 text-xl text-white" (click)="close()" [attr.aria-label]="i18n.t('إغلاق', 'Close')">×</button>
+  }
+</dialog>

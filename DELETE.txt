@@ -1,0 +1,6 @@
+src/app/pages/project-details/project-details.css
+src/app/pages/project-details/project-details.html
+src/app/pages/project-details/project-details.ts
+src/app/shared/project-card/project-card.css
+src/app/shared/project-card/project-card.html
+src/app/shared/project-card/project-card.ts
