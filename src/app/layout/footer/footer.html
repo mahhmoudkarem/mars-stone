@@ -27,6 +27,12 @@
           </li>
         }
         <li>
+          <a [href]="'mailto:' + company.email" class="flex items-center gap-3 hover:text-gold">
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 5h18v14H3zM3 7l9 6 9-6" /></svg>
+            <bdi dir="ltr" class="break-all">{{ company.email }}</bdi>
+          </a>
+        </li>
+        <li>
           <a [href]="company.map" target="_blank" rel="noopener" class="flex items-center gap-3 hover:text-gold">
             <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>
             {{ i18n.pick(company.address) }}

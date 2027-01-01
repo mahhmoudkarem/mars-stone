@@ -27,7 +27,7 @@ export class Home {
   ];
   protected heritage = [
     { title: { ar: 'جرانيت أسوان', en: 'Aswan Granite' }, body: { ar: 'غرفة الملك في الهرم الأكبر مبطنة بالجرانيت المنقول من أسوان.', en: "The King's Chamber of the Great Pyramid is lined with granite brought from Aswan." } },
-    { title: { ar: 'المسلة الناقصة', en: 'The Unfinished Obelisk' }, body: { ar: 'ما زالت راقدة في محجرها بأسوان، شاهدة على طريقة المصريين في قطع الحجر.', en: 'Still lying in its Aswan quarry, it shows how the Egyptians cut stone.' } },
+    { title: { ar: 'المسلة الناقصة', en: 'The Unfinished Obelisk' }, body: { ar: 'ما زالت راقدة في محجرها بأسوان، شاهدة على طريقة المصريين في قطع الحجر والجرانيت.', en: 'Still lying in its Aswan quarry, it shows how the Egyptians cut stone and granite.' } },
     { title: { ar: 'الألباستر المصري', en: 'Egyptian Alabaster' }, body: { ar: 'استُخرج من محاجر حتنوب وصُنعت منه الأواني والتوابيت.', en: 'Quarried at Hatnub and carved into vessels and sarcophagi.' } },
   ];
   protected steps = [

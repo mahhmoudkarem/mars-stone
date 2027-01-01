@@ -2,7 +2,7 @@ import { Component, computed, inject, input, linkedSignal, signal } from '@angul
 import { RouterLink } from '@angular/router';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { I18n } from '../../core/i18n';
-import { CATEGORIES, COLORS, PRODUCTS } from '../../core/data';
+import { CATEGORIES, COLORS, PRODUCTS, thumb } from '../../core/data';
 
 @Component({
   selector: 'app-visualizer',
@@ -12,6 +12,7 @@ import { CATEGORIES, COLORS, PRODUCTS } from '../../core/data';
 })
 export class Visualizer {
   protected i18n = inject(I18n);
+  protected thumb = thumb;
   readonly material = input<string>();
   protected slug = linkedSignal(() => this.material() ?? 'calacatta');
   protected product = computed(() => PRODUCTS.find((p) => p.slug === this.slug()) ?? PRODUCTS[0]);

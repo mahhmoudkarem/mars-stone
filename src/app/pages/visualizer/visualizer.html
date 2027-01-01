@@ -1,4 +1,4 @@
-<app-page-header [heading]="i18n.t('شوف الخامة في مكانك', 'See the stone in a room')" [text]="i18n.t('اختار المكان والخامة وشوف شكلها.', 'Pick a space and a material.')" />
+<app-page-header [heading]="i18n.t('شوف الخامة في مكانك', 'See the material in a room')" [text]="i18n.t('اختار المكان والخامة وشوف شكلها.', 'Pick a space and a material.')" />
 <section class="container-x grid gap-8 py-12 lg:grid-cols-[1.7fr_1fr]">
   <div>
     <div class="mb-3 flex gap-2">
@@ -68,7 +68,7 @@
       @for (p of choices(); track p.slug) {
         <button type="button" (click)="slug.set(p.slug)" [attr.aria-pressed]="slug() === p.slug" [attr.aria-label]="i18n.pick(p.name)" [title]="i18n.pick(p.name)"
                 class="overflow-hidden rounded" [class.ring-2]="slug() === p.slug" [class.ring-navy]="slug() === p.slug">
-          <img [src]="p.image" alt="" loading="lazy" class="aspect-square w-full object-cover">
+          <img [src]="thumb(p.image)" alt="" loading="lazy" class="aspect-square w-full object-cover">
           <span class="block truncate text-xs">{{ i18n.pick(p.name) }}</span>
         </button>
       }

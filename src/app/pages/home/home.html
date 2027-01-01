@@ -1,12 +1,12 @@
 <section class="relative overflow-hidden bg-off">
-  <div class="relative lg:min-h-[calc(100svh-5rem)]">
-    <div class="hero-media relative h-80 overflow-hidden lg:absolute lg:inset-y-0 lg:end-0 lg:h-auto lg:w-[54%]">
-      <img src="images/hero.jpg" alt="" fetchpriority="high" class="hero-photo h-full w-full object-cover">
+  <div class="relative lg:min-h-[min(calc(100svh-5rem),46rem)]">
+    <div class="hero-media relative aspect-video overflow-hidden lg:absolute lg:inset-y-0 lg:end-0 lg:aspect-auto lg:w-[55%]">
+      <img src="images/hero.jpg" alt="" fetchpriority="high" class="hero-photo h-full w-full object-cover object-[30%_center]">
     </div>
-    <div class="container-x relative flex items-center py-12 lg:min-h-[calc(100svh-5rem)]">
+    <div class="container-x relative flex items-center py-12 lg:min-h-[min(calc(100svh-5rem),46rem)]">
       <div class="max-w-xl">
         <p class="fade-up text-xs font-bold tracking-[0.35em] text-gold" dir="ltr">MARS STONE</p>
-        <h1 class="fade-up mt-4 text-balance font-display text-4xl font-bold leading-tight text-navy [animation-delay:150ms] sm:text-5xl sm:leading-[1.4]">{{ i18n.t('حجر طبيعي لمساحات لا يحدها زمن', 'Natural Stone for Timeless Spaces') }}</h1>
+        <h1 class="fade-up mt-4 text-balance font-display text-4xl font-bold leading-tight text-navy [animation-delay:150ms] sm:text-5xl sm:leading-[1.4]">{{ i18n.t('حجر ورخام وجرانيت لمساحات لا يحدها زمن', 'Stone, Marble and Granite for Timeless Spaces') }}</h1>
         <p class="fade-up mt-5 text-lg [animation-delay:300ms]">{{ i18n.t('رخام وجرانيت وكوارتز يضيفون الأناقة والمتانة والقيمة لكل مشروع.', 'Premium marble, granite and quartz that bring elegance, durability and value to every project.') }}</p>
         <div class="fade-up mt-9 flex flex-wrap gap-3 [animation-delay:450ms]">
           <a routerLink="/products" class="btn-navy">{{ i18n.t('استعرض خاماتنا', 'Explore Our Materials') }}</a>
@@ -58,7 +58,7 @@
     <div appReveal class="mx-auto max-w-2xl text-center">
       <app-pharaoh-divider />
       <h2 class="mt-3 font-display text-3xl font-bold text-sand sm:text-4xl">{{ i18n.t('من أرض الفراعنة', 'From the Land of the Pharaohs') }}</h2>
-      <p class="mt-4 leading-8 text-white/85">{{ i18n.t('عرف المصريون القدماء أسرار الحجر من آلاف السنين: قطعوه ونقلوه وصقلوه، وبنوا به آثاراً ما زالت واقفة. ومن نفس الأرض نختار خاماتنا.', 'Thousands of years ago the Egyptians mastered stone: they quarried, moved and polished it, and built monuments that still stand. We source from the same land.') }}</p>
+      <p class="mt-4 leading-8 text-white/85">{{ i18n.t('عرف المصريون القدماء أسرار الحجر والرخام والجرانيت من آلاف السنين: قطعوه ونقلوه وصقلوه، وبنوا به آثاراً ما زالت واقفة. ومن نفس الأرض نختار خاماتنا.', 'Thousands of years ago the Egyptians mastered stone, marble and granite: they quarried, moved and polished it, and built monuments that still stand. We source from the same land.') }}</p>
     </div>
     <ol class="mt-12 grid gap-5 md:grid-cols-3">
       @for (h of heritage; track h.title.en) {
@@ -95,7 +95,7 @@
 </section>
 
 <section class="container-x pt-20">
-  <h2 appReveal class="title mb-8">{{ i18n.t('استخدامات الحجر', 'Where Stone Works') }}</h2>
+  <h2 appReveal class="title mb-8">{{ i18n.t('استخدامات الحجر والرخام والجرانيت', 'Where Stone, Marble and Granite Work') }}</h2>
   <div class="grid grid-cols-2 border-s border-t border-navy/15 lg:grid-cols-4">
     @for (u of uses; track u.en) {
       <div [appReveal]="$index * 120" class="flex items-center gap-4 border-b border-e border-navy/15 p-6">
@@ -120,9 +120,14 @@
   </div>
 </section>
 
+<section class="container-x pt-20 text-center">
+  <h2 appReveal class="title mb-4">{{ i18n.t('رخام وجرانيت وكوارتز في مصر', 'Marble, granite and quartz in Egypt') }}</h2>
+  <p appReveal class="mx-auto max-w-3xl leading-8">{{ i18n.t('مارس ستون بالمعادي بتورّد وتجهّز وتركّب وتصدّر الرخام والجرانيت والكوارتز والأحجار الطبيعية: أرضيات وسلالم ومطابخ وحمامات وواجهات، لأعمال التشطيب ومشروعات المقاولات والتطوير العقاري.', 'Mars Stone in Maadi supplies, processes, installs and exports marble, granite, quartz and natural stone: floors, stairs, kitchens, bathrooms and facades for fit-out, contracting and real estate projects.') }}</p>
+</section>
+
 <section class="band mt-20 py-24 text-center text-white">
   <div appReveal class="container-x">
-    <p class="text-sm font-bold tracking-widest text-gold">{{ i18n.t('حجر يدوم', 'Stone that stays') }}</p>
+    <p class="text-sm font-bold tracking-widest text-gold">{{ i18n.t('حجر ورخام وجرانيت يدوم', 'Stone, marble and granite that last') }}</p>
     <h2 class="mt-3 text-3xl font-extrabold sm:text-4xl">{{ i18n.t('عندك مشروع؟', 'Have a project?') }}</h2>
     <p class="mt-3 text-white/80">{{ i18n.t('ابعت المقاسات والخامة ونرد عليك بعرض سعر.', 'Send your sizes and material and we will reply with a quote.') }}</p>
     <a routerLink="/quote" class="btn-sand mt-7">{{ i18n.t('اطلب عرض سعر', 'Request a Quote') }}</a>

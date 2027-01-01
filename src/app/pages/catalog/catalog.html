@@ -13,7 +13,7 @@
       <div class="grid grid-cols-3 gap-4 md:grid-cols-4">
         @for (p of g.items; track p.slug) {
           <figure class="item">
-            <div class="wm relative"><img [src]="p.image" alt="" class="aspect-[4/3] w-full rounded object-cover"></div>
+            <div class="wm relative"><img [src]="thumb(p.image)" alt="" class="aspect-[4/3] w-full rounded object-cover"></div>
             <figcaption class="pt-1 text-sm font-bold">{{ i18n.pick(p.name) }}</figcaption>
           </figure>
         }

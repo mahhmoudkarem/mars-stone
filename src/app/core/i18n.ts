@@ -1,4 +1,4 @@
-import { Injectable, effect, signal } from '@angular/core';
+import { DOCUMENT, Injectable, effect, inject, signal } from '@angular/core';
 
 export interface Text { ar: string; en: string }
 
@@ -6,11 +6,13 @@ export interface Text { ar: string; en: string }
 export class I18n {
   readonly lang = signal<'ar' | 'en'>(read());
 
+  private document = inject(DOCUMENT);
+
   constructor() {
     effect(() => {
       const lang = this.lang();
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      this.document.documentElement.lang = lang;
+      this.document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
       try { localStorage.setItem('lang', lang); } catch { /* storage blocked */ }
     });
   }

@@ -4,9 +4,13 @@ import { IMPORTED } from './imported';
 
 export interface Product { slug: string; category: string; color: string; name: Text; description: Text; image: string; specs?: (number | null)[] }
 
+/** Small copy of a product photo, for grids. */
+export const thumb = (image: string) => image.replace('products/', 'products/thumbs/');
+
 export const COMPANY = {
   phones: ['01029529582', '01114611155'],
   whatsapp: '201029529582',
+  email: 'marsstone.eg@gmail.com',
   address: { ar: 'شارع الجزائر، المعادي، القاهرة', en: 'Al Gazaer Street, Maadi, Cairo' },
   map: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('شارع الجزائر المعادي'),
   facebook: 'https://www.facebook.com/share/1A768ELjX8/',
@@ -148,5 +152,13 @@ export const PRODUCTS: Product[] = [
     description: { ar: 'أخضر. للأسطح والسلالم والأرضيات داخلياً وخارجياً، بتشطيب لامع أو رملي أو ملهب.', en: 'Green. For worktops, stairs and floors indoors or out; polished, sandblasted or flamed.' }, specs: [0.08, 2400, 24800, 2200, 40.6, 2649] },
   { slug: 'white-safaga', category: 'granite', color: 'white', name: { ar: 'أبيض سفاجا', en: 'White Safaga' }, image: 'images/products/white-safaga.jpg',
     description: { ar: 'أبيض محبب. للأسطح والسلالم والأرضيات داخلياً وخارجياً، بتشطيب لامع أو رملي أو ملهب.', en: 'Speckled white. For worktops, stairs and floors indoors or out; polished, sandblasted or flamed.' }, specs: [0.12, 2600, 21300, 2000, 38.1, 2627] },
+  { slug: 'triesta-black', category: 'marble', color: 'black', name: { ar: 'تريستا سوداء', en: 'Triesta Black' }, image: 'images/products/triesta-black.jpg',
+    description: { ar: 'رخام مصري أسود غامق بحفريات ونقاط فاتحة صغيرة. يدي فخامة وتباين قوي في الأرضيات والسلالم والحوائط.', en: 'Deep black Egyptian marble flecked with small light fossils; rich contrast for floors, stairs and walls.' } },
+  { slug: 'triesta-grey', category: 'marble', color: 'grey', name: { ar: 'تريستا رمادي', en: 'Triesta Grey' }, image: 'images/products/triesta-grey.jpg',
+    description: { ar: 'رخام مصري رمادي هادي بعروق فاتحة رفيعة. مناسب للتصميمات العصرية في الأرضيات والحوائط والسلالم.', en: 'Calm grey Egyptian marble with fine light veins; suits modern floors, walls and stairs.' } },
+  { slug: 'qusseir-brown', category: 'granite', color: 'brown', name: { ar: 'بني القصير', en: 'Qusseir Brown' }, image: 'images/products/qusseir-brown.jpg',
+    description: { ar: 'جرانيت مصري بني بحبيبات سوداء وبيج متقاربة. عملي ومتحمل، للأرضيات والسلالم وأسطح المطابخ والواجهات.', en: 'Brown Egyptian granite with a tight black and beige grain; hard-wearing for floors, stairs, worktops and facades.' } },
+  { slug: 'fantastic-white', category: 'granite', color: 'white', name: { ar: 'فانتستيك وايت', en: 'Fantastic White' }, image: 'images/products/fantastic-white.jpg',
+    description: { ar: 'جرانيت أبيض بتموجات رمادية ونقاط عنابي مميزة. يفتّح المكان، ومناسب لأسطح المطابخ والحمامات والسلالم.', en: 'White granite with grey movement and burgundy flecks; brightens kitchens, bathrooms and stairs.' } },
   ...IMPORTED,
 ];

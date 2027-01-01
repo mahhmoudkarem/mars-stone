@@ -1,11 +1,15 @@
 <app-page-header [heading]="i18n.t('تواصل معنا', 'Contact Us')" [text]="i18n.t('كلمنا أو زورنا.', 'Call us or visit.')" />
-<section class="container-x grid gap-4 py-12 md:grid-cols-3">
+<section class="container-x grid gap-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
   @for (phone of company.phones; track phone) {
     <a [appReveal]="$index * 120" [href]="'tel:+2' + phone" class="rounded-lg border border-navy/10 bg-white p-6 text-center hover:shadow-lg">
       <h2 class="font-bold text-navy">{{ i18n.t('اتصل بنا', 'Call us') }}</h2>
       <p class="mt-2 text-xl" dir="ltr">{{ phone }}</p>
     </a>
   }
+  <a [href]="'mailto:' + company.email" class="rounded-lg border border-navy/10 bg-white p-6 text-center hover:shadow-lg">
+    <h2 class="font-bold text-navy">{{ i18n.t('البريد الإلكتروني', 'Email') }}</h2>
+    <p class="mt-2 break-all" dir="ltr">{{ company.email }}</p>
+  </a>
   <a [href]="company.map" target="_blank" rel="noopener" class="rounded-lg border border-navy/10 bg-white p-6 text-center hover:shadow-lg">
     <h2 class="font-bold text-navy">{{ i18n.t('العنوان', 'Address') }}</h2>
     <p class="mt-2">{{ i18n.pick(company.address) }}</p>
